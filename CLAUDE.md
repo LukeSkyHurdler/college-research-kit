@@ -4,11 +4,11 @@ Clone-and-run Claude Code kit for deep, source-cited, honesty-first college comp
 
 ## If you are helping an end user run the kit
 
-**The kit is not functional yet — v1 is under construction** (see PLAN.md status board). Tell the user plainly; point them to PRD.md for what's coming. This section will grow real runtime instructions as stages land.
+**`/setup` works — run it to create your research plan** (it interviews you one question at a time and writes `research-config.json`; hand-editing is supported too, guide: `docs/research-config.schema.md`, checker: `node scripts/validate-config.js`). `node scripts/generate.js` rebuilds the comparison CSV/HTML from whatever rows are in `data/rows/` (one demo school ships today). **The research phases themselves — roster validation/discovery, benchmark verification, per-school research runs, resume, module research — are not built yet; they arrive in later stages** (see PLAN.md status board). Tell the user plainly; point them to PRD.md for what's coming.
 
 ## If you are developing the kit
 
-**Current phase: TB1 done — pending review (Luke authorized autonomous continuation past TB0). Next stage: TB2. Check the PLAN.md status board before doing anything.**
+**Current phase: TB2 done — pending review (live /setup interview re-verify with Luke pending; Luke authorized autonomous continuation past TB0). Next stage: TB3. Check the PLAN.md status board before doing anything.**
 
 Non-negotiables:
 

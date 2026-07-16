@@ -27,7 +27,7 @@ A cost clarification worth knowing: $69,580 is Butler's published **"Total Direc
 2. **The acceptance rate is not from a federal source.** 85.1% (8,058 admitted of 9,471 applicants, 2024 cycle) came from third-party admissions aggregators, not College Scorecard/NCES or a Butler Common Data Set.
 3. **Merit scholarship detail is missing.** Butler's admission cost page says scholarships exist for academic excellence, performing arts, and athletics — no award names or dollar ranges were confirmed.
 4. **Business-school admission structure unknown.** Whether students are direct-admitted to the Lacy School of Business or face a later secondary-admission step was not confirmed.
-5. **"Accelerated: No" means "not confirmed," not "doesn't exist."** No accelerated/assured option (e.g., a 4+1 MBA) was confirmed within the budget; one may exist.
+5. **"Accelerated: Unknown" means exactly that.** No accelerated/assured option (e.g., a 4+1 MBA) was confirmed *or ruled out* within the budget; one may exist. *(Amended in TB2: this field is now tri-state — Yes / No / Unknown — so an unconfirmed answer is no longer displayed as "No".)*
 
 ## What *was* well-sourced on the program
 
