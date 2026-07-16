@@ -16,8 +16,8 @@
 
 | Stage | Slice | Status | Verified |
 |---|---|---|---|
-| TB0 | Repo + docs (PRD, CLAUDE.md, PLAN) | **awaiting Luke's review** | — |
-| TB1 | Golden thread: 1 school → row → outputs | not started | — |
+| TB0 | Repo + docs (PRD, CLAUDE.md, PLAN) | done — docs pushed 2026-07-16; Luke's retro-review pending (he authorized autonomous continuation) | — |
+| TB1 | Golden thread: 1 school → row → outputs | **done — pending review** | 2026-07-16 — stage checklist self-verified (determinism, headless-Chrome sort/filter test, flag audit) |
 | TB2 | `/setup` interview → config | not started | — |
 | TB3 | Benchmark verification → comparisons | not started | — |
 | TB4 | Roster discovery, validation, approval gate | not started | — |
@@ -35,6 +35,7 @@ Repo scaffold, PRD.md, CLAUDE.md, PLAN.md, LICENSE (MIT), README stub, pushed to
 The thinnest possible end-to-end run: a **hand-written** minimal `research-config.json` (1 school, business focus, no modules, no benchmarks) → one research agent (lookup budget 6, honesty rules) → `data/rows/<slug>.json` in the canonical schema → generator script produces a 1-row CSV + self-contained interactive HTML page → a mini report.
 Decides (from PRD §11): generator language; minimal HTML interaction set; draft core + program-focus field names.
 **Verify:** open the HTML page and CSV; hand-check every figure in the row against its `sourceUrls`; every dollar figure carries `dataYear`; unconfirmed facts appear in `unverifiedFlags`; re-running the generator byte-identically reproduces CSV/HTML.
+**Decided (2026-07-16):** Generator = **Node.js, zero npm dependencies** — every kit user already has Node because Claude Code requires it, so no extra install for non-developers, and zero deps keeps output byte-deterministic. Minimal HTML interaction set = click-to-sort column headers (numeric + text), case-insensitive text filter box, per-row expandable unverified-flags/sources block, light/dark via `prefers-color-scheme` (full set: TB6). Drafted core fields: `name, city, state, undergradEnrollment, acceptanceRatePct, dataYear, annualTuitionUSD, annualTotalCostUSD, meritScholarships, sourceUrls[], unverifiedFlags[], _provenance{method,date,stage,lookupsUsed}`; program-focus fields: `programPathway, accelerated, acceleratedDescription, benchmarkComparison` (present but `null` when config has no benchmarks).
 
 ### TB2 — `/setup` interview
 A skill that interviews the user one question at a time (recommendations included) and writes a validated `research-config.json`; hand-editing stays supported. Config JSON-schema finalized.

@@ -8,7 +8,7 @@ Clone-and-run Claude Code kit for deep, source-cited, honesty-first college comp
 
 ## If you are developing the kit
 
-**Current phase: TB0 — docs awaiting Luke's review. Do not implement anything until PLAN.md shows TB0 verified.**
+**Current phase: TB1 done — pending review (Luke authorized autonomous continuation past TB0). Next stage: TB2. Check the PLAN.md status board before doing anything.**
 
 Non-negotiables:
 
