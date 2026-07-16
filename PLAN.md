@@ -37,7 +37,7 @@
 3. 5-second privacy check: `tests/fixtures/maya-config.json` uses "Philadelphia, PA" + Penn State/Villanova — fine per PRD §7 (the real 33-school demo ships anyway), but it's Luke's call.
 4. Reconnect the GitHub integration in claude.ai settings (its token is expired — "Bad credentials"); until then, repo/PR actions go through the browser.
 
-**Maintainer environment notes (this machine):** no `gh` CLI and no Homebrew; GitHub pushes work over SSH (account LukeSkyHurdler). PRs are opened via `https://github.com/LukeSkyHurdler/college-research-kit/compare/main...<branch>?quick_pull=1` and merged in the browser. In Claude-in-Chrome the `find` tool errors (org OAuth restriction) — use `read_page` refs; the PR "Merge pull request" button is the unnamed button next to "Select merge method"/"View command line instructions", and the copy-branch-name icon button sits right before it.
+**Maintainer environment notes (this machine):** no `gh` CLI and no Homebrew; GitHub pushes work over SSH (account LukeSkyHurdler). PRs are opened via `https://github.com/LukeSkyHurdler/college-research-kit/compare/main...<branch>?quick_pull=1` and merged in the browser. In Claude-in-Chrome the `find` tool errors (org OAuth restriction) — use `read_page` refs; the PR "Merge pull request" button is the unnamed button next to "Select merge method"/"View command line instructions", and the copy-branch-name icon button sits right before it. Verify PR creation/merge outcomes with `git fetch` + `git log origin/main` (ground truth), never with screenshots — the PR page renders stale.
 
 ## The stages
 
@@ -77,6 +77,7 @@ Faith fit, campus climate (user-lens, evidence-cited), distance (user's home loc
 
 ### TB7 — Demo, docs, acceptance
 Import the labeled 33-school July 2026 demo (config + rows + benchmarks + generated outputs, with the §7 PRD safeguards); README for non-developers (install steps, cost expectations, what outputs mean); `EXTENDING.md` for developers; then the two PRD §8 acceptance runs.
+**Demo source data lives outside this repo:** `~/research/data/` on the maintainer's machine (`rows/*.json` + `verified-benchmarks.json`; docs in `~/research/ARCHITECTURE.md`). Field names differ from this kit's schema (e.g., `paPathway`/`medPathway` vs `programPathway`; bool `accelerated` vs tri-state) — TB7 includes a mapping step.
 **Verify:** REPLICA and STRANGER both pass start-to-finish without improvisation; demo pages open and are clearly labeled; a non-developer can follow the README cold. *(Needs Luke as the acceptance-run user.)*
 
 ## Grouping rationale
