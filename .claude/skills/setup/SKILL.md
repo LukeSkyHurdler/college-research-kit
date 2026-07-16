@@ -87,7 +87,7 @@ Explain: adds each school's **graduation rate** and **median earnings** of forme
 ### 8. Research depth → `lookupBudget`
 
 Explain the trade in plain language: for each school, a research agent gets a fixed allowance of **web lookups** (each lookup = fetching one web page or running one search). A bigger allowance means more facts confirmed from official sources and fewer answers marked "unconfirmed" — but each lookup takes time and uses up more of their Claude subscription's capacity. Too small an allowance and the honest report will say "couldn't confirm" a lot.
-**Recommended: 6** — the tested sweet spot. (If the climate module is on, the kit adds 1 automatically; they should not add it themselves.)
+**Recommended: 6** — the tested sweet spot. (When the climate module is on, the research phase is *designed* to add 1 extra lookup for climate evidence itself — that phase isn't built yet, but either way they should not pad the budget for climate themselves.)
 
 ## Closing: write, validate, and be honest
 

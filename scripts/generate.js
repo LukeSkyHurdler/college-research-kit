@@ -114,6 +114,7 @@ function csvEscape(value) {
 function cellValue(row, col) {
   const v = row[col.key];
   if (v == null) return col.triState ? 'Unknown' : '';
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
   if (Array.isArray(v)) return v.join(' | ');
   return v;
 }

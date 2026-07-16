@@ -157,6 +157,17 @@ if (!('benchmarks' in config)) {
       `Each benchmark gets an extra-thorough fact-check, which costs real time and usage — keep the 3 you know best.`
     );
   }
+  const seenBenchmarks = new Set();
+  config.benchmarks.forEach((entry) => {
+    if (!isNonEmptyString(entry)) return;
+    const key = entry.trim().toLowerCase();
+    if (seenBenchmarks.has(key)) {
+      problems.push(
+        `"benchmarks" lists ${JSON.stringify(entry)} more than once. Each benchmark slot (up to 3) should be a different school.`
+      );
+    }
+    seenBenchmarks.add(key);
+  });
 }
 
 // --- homeLocation (optional unless distance module is on — checked below) ---
