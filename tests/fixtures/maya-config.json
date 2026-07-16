@@ -1,0 +1,17 @@
+{
+  "_comment": "TEST FIXTURE — not the shipped example config. Exact output of the TB2 simulated /setup interview with the 'Maya' persona (PRD §8 STRANGER precursor: business major, mix roster ~15 Northeast schools, Penn State + Villanova benchmarks named-only, distance + outcomes on). Validate with: node scripts/validate-config.js tests/fixtures/maya-config.json",
+  "programFocus": "business",
+  "rosterIntent": "mix",
+  "roster": [],
+  "rosterNotes": "About 15 schools total, mostly in the Northeast; will name a few seed schools later and discover the rest.",
+  "benchmarks": ["Penn State", "Villanova"],
+  "homeLocation": "Philadelphia, PA",
+  "modules": {
+    "faithFit": false,
+    "campusClimate": false,
+    "distance": true,
+    "outcomes": true
+  },
+  "moduleOptions": {},
+  "lookupBudget": 6
+}
