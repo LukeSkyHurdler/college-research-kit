@@ -41,7 +41,9 @@ const BASE_COLUMNS = [
   { key: 'annualTotalCostUSD', label: 'Annual Total Cost (USD)', type: 'number' },
   { key: 'meritScholarships', label: 'Merit Scholarships', type: 'text' },
   { key: 'programPathway', label: 'Program Pathway', type: 'text' },
-  { key: 'accelerated', label: 'Accelerated', type: 'text' },
+  // Tri-state: true | false | null, where null = "not confirmed within the
+  // lookup budget" (a bool can't say "unknown") — rendered as "Unknown".
+  { key: 'accelerated', label: 'Accelerated', type: 'text', triState: true },
   { key: 'acceleratedDescription', label: 'Accelerated Description', type: 'text' },
   { key: 'benchmarkComparison', label: 'Benchmark Comparison', type: 'text' },
 ];
@@ -109,9 +111,9 @@ function csvEscape(value) {
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 
-function cellValue(row, key) {
-  const v = row[key];
-  if (v == null) return '';
+function cellValue(row, col) {
+  const v = row[col.key];
+  if (v == null) return col.triState ? 'Unknown' : '';
   if (Array.isArray(v)) return v.join(' | ');
   return v;
 }
@@ -123,7 +125,7 @@ function buildCsv(columns, rows) {
   ];
   const header = [...columns, ...extra].map((c) => csvEscape(c.label)).join(',');
   const lines = rows.map(({ data }) =>
-    [...columns, ...extra].map((c) => csvEscape(cellValue(data, c.key))).join(',')
+    [...columns, ...extra].map((c) => csvEscape(cellValue(data, c))).join(',')
   );
   return [header, ...lines].join('\n') + '\n';
 }
@@ -149,7 +151,7 @@ function formatNumber(n) {
 
 function displayValue(row, col) {
   const v = row[col.key];
-  if (v == null) return '&mdash;';
+  if (v == null) return col.triState ? 'Unknown' : '&mdash;';
   if (typeof v === 'boolean') return v ? 'Yes' : 'No';
   if (col.type === 'number') return formatNumber(v);
   return htmlEscape(v);
@@ -157,7 +159,7 @@ function displayValue(row, col) {
 
 function sortValue(row, col) {
   const v = row[col.key];
-  if (v == null) return col.type === 'number' ? '' : '';
+  if (v == null) return col.triState ? 'unknown' : '';
   if (typeof v === 'boolean') return v ? 'yes' : 'no';
   if (col.type === 'number') return String(v);
   return String(v).toLowerCase();

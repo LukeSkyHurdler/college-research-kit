@@ -9,7 +9,7 @@
   "annualTotalCostUSD": 69580,
   "meritScholarships": "Butler's admission cost page states scholarships are offered to students who display academic excellence or promise in the performing arts or athletics. Specific merit award names and dollar ranges were not confirmed within the lookup budget.",
   "programPathway": "Undergraduate business through the Lacy School of Business. All Lacy students complete at least two required internships for academic credit; signature experiential programs include the First-Year Business Experience and the Real Business Experience, in which students start and run real businesses. Whether business students are direct-admitted at university admission or face a secondary admission step into the school was not confirmed within the lookup budget.",
-  "accelerated": false,
+  "accelerated": null,
   "acceleratedDescription": null,
   "benchmarkComparison": null,
   "sourceUrls": [
@@ -25,7 +25,7 @@
     "acceptanceRatePct 85.1 (8,058 admitted of 9,471 applicants, 2024 cycle) comes from third-party admissions aggregators surfaced in search results, not from College Scorecard/NCES or a Butler Common Data Set page.",
     "Merit scholarship specifics (award names, dollar amounts, criteria) unconfirmed; only the general statement on the official admission cost page was found.",
     "Lacy School of Business admission structure (direct-admit vs secondary admission) not confirmed from official sources.",
-    "accelerated=false means no accelerated/assured option (e.g., 4+1 MBA) was confirmed within the lookup budget, not a confirmed absence of such options.",
+    "accelerated=null means no accelerated/assured option (e.g., 4+1 MBA) was confirmed or ruled out within the lookup budget — it renders as 'Unknown', not as a confirmed absence.",
     "annualTotalCostUSD 69580 is Butler's published 2026-27 'Total Direct Costs' (tuition $50,860 + estimated housing and food $17,730 + fees $990); Butler's full 'Total Cost of Attendance' including indirect costs is $75,080."
   ],
   "_provenance": {
