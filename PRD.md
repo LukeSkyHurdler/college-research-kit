@@ -50,7 +50,7 @@ The lens is **user-defined and symmetric**: during `/setup` the user describes, 
 ## 6. Data model (summary — field names finalized in TB1/TB2)
 
 - **Core (always):** name, city, state, undergrad enrollment, acceptance rate, dataYear, annual tuition, annual total cost, merit scholarships, sourceUrls[], unverifiedFlags[], _provenance.
-- **Program focus (adapts to the user's field):** programPathway (structure, admission gates, accelerated/assured options — the generalization of the original `paPathway`/`medPathway`), accelerated (bool) + description, benchmarkComparison.
+- **Program focus (adapts to the user's field):** programPathway (structure, admission gates, accelerated/assured options — the generalization of the original `paPathway`/`medPathway`), accelerated (tri-state `true`/`false`/`null`, where `null` = not confirmed within the lookup budget — amended in TB2) + description, benchmarkComparison.
 - **Modules (only if enabled):** faithCategory/faithTradition/bandNotes · campusClimate · drivingMiles/distanceTier · gradRate/medianEarnings.
 
 ## 7. Demo content
@@ -102,6 +102,6 @@ Both must run start-to-finish without improvisation, producing all four output f
 - Exact formula for the time/usage estimate at the approval gate — calibrate from real runs in **TB1/TB5**. *(TB1 calibration point recorded 2026-07-16: 1 school consumed its full 6-lookup budget, incl. one 404; formula itself remains open for TB5.)*
 - ~~Generator script language (Node vs Python) and HTML page's exact filter/sort set — **TB1** (minimal)~~ **Resolved in TB1 (2026-07-16):** Node.js with zero npm dependencies (every kit user has Node via Claude Code); minimal interaction set = click-to-sort headers + text filter + expandable per-row unverified flags. Full filter/sort set still open for **TB6**.
 - Discovery pass design: search count, source list, candidate-ranking rubric — **TB4**.
-- `research-config.json` field names and JSON-schema validation details — **TB2**.
+- ~~`research-config.json` field names and JSON-schema validation details — **TB2**~~ **Resolved in TB2 (2026-07-16):** field reference in `docs/research-config.schema.md`; validation by `scripts/validate-config.js` (zero-dependency Node with plain-language errors, chosen over a formal JSON-Schema file so non-developers can read the messages). New fields beyond TB1: `rosterIntent`, `rosterNotes`, `homeLocation`, `moduleOptions{faithBandDescription, climateLens}`.
 - Artifact-publish step UX — **TB7**.
 - Whether `distanceTier` bands should be user-configurable or fixed at the original four — **TB6**.
