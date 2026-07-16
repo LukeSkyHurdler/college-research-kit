@@ -1,7 +1,7 @@
 # PRD — College Research Kit
 
 > Living requirements doc for v1. Pair documents: [`CLAUDE.md`](./CLAUDE.md) (how Claude works in this repo) and [`PLAN.md`](./PLAN.md) (staged tracer-bullet implementation plan + live status). Keep all three in sync.
-> Status: **DRAFT — decided in the 2026-07-16 requirements interview (16 questions). Awaiting Luke's review. No implementation has started.**
+> Status: **v1 IN BUILD — requirements locked in the 2026-07-16 interview (16 questions); implementation proceeding by staged tracer bullets (live status: PLAN.md). Luke's retro-review of these docs is pending; he authorized autonomous continuation mid-session on 2026-07-16.**
 
 ---
 
@@ -99,8 +99,8 @@ Both must run start-to-finish without improvisation, producing all four output f
 
 ## 11. Deferred questions (explicitly open — resolve during the named stage)
 
-- Exact formula for the time/usage estimate at the approval gate — calibrate from real runs in **TB1/TB5**.
-- Generator script language (Node vs Python) and HTML page's exact filter/sort set — **TB1** (minimal) / **TB6** (full).
+- Exact formula for the time/usage estimate at the approval gate — calibrate from real runs in **TB1/TB5**. *(TB1 calibration point recorded 2026-07-16: 1 school consumed its full 6-lookup budget, incl. one 404; formula itself remains open for TB5.)*
+- ~~Generator script language (Node vs Python) and HTML page's exact filter/sort set — **TB1** (minimal)~~ **Resolved in TB1 (2026-07-16):** Node.js with zero npm dependencies (every kit user has Node via Claude Code); minimal interaction set = click-to-sort headers + text filter + expandable per-row unverified flags. Full filter/sort set still open for **TB6**.
 - Discovery pass design: search count, source list, candidate-ranking rubric — **TB4**.
 - `research-config.json` field names and JSON-schema validation details — **TB2**.
 - Artifact-publish step UX — **TB7**.
