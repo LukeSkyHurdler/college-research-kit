@@ -1,13 +1,17 @@
 {
-  "_comment": "TB1 golden-thread config, hand-written. Field names are a minimal draft; the schema is finalized in TB2 (PRD §11).",
+  "_comment": "Shipped example config (from the TB1 golden thread, extended to the TB2 schema — see docs/research-config.schema.md). Running /setup replaces this with YOUR research plan.",
   "programFocus": "undergraduate business (BBA-style programs)",
+  "rosterIntent": "list",
   "roster": ["Butler University"],
+  "rosterNotes": null,
   "benchmarks": [],
+  "homeLocation": null,
   "modules": {
     "faithFit": false,
     "campusClimate": false,
     "distance": false,
     "outcomes": false
   },
+  "moduleOptions": {},
   "lookupBudget": 6
 }
