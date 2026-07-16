@@ -76,10 +76,18 @@ function loadInputs() {
     .readdirSync(ROWS_DIR)
     .filter((f) => f.endsWith('.json'))
     .sort(); // stable order by slug (filename) — determinism anchor
-  const rows = files.map((f) => ({
-    slug: f.replace(/\.json$/, ''),
-    data: JSON.parse(fs.readFileSync(path.join(ROWS_DIR, f), 'utf8')),
-  }));
+  const rows = files.map((f) => {
+    try {
+      return {
+        slug: f.replace(/\.json$/, ''),
+        data: JSON.parse(fs.readFileSync(path.join(ROWS_DIR, f), 'utf8')),
+      };
+    } catch (err) {
+      console.error(`Could not read school data file "data/rows/${f}": ${err.message}`);
+      console.error('Fix or remove that file, then re-run: node scripts/generate.js');
+      process.exit(1);
+    }
+  });
   return { config, rows };
 }
 

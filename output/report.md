@@ -37,7 +37,7 @@ From official butler.edu pages: all Lacy School of Business students complete **
 
 1. https://www.butler.edu/campus-services/student-accounts/tuition/ — official 2026-27 tuition and fees
 2. https://www.butler.edu/admission-aid/tuition-costs/ — official cost of attendance (2024-25 through 2026-27) and scholarship statement
-3. https://www-new.butler.edu/lacy-business/experiential-learning/ — internship requirement, experiential programs
+3. https://www.butler.edu/lacy-business/experiential-learning/ — internship requirement, experiential programs
 4. https://majors.butler.edu/career-path/business/ — business career path
 5. https://www.acceptancerate.com/schools/butler-university — acceptance rate (third-party)
 6. https://www.collegetransitions.com/blog/butler-university-acceptance-rate/ — acceptance rate (third-party)

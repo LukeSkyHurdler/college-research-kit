@@ -1,7 +1,7 @@
 # PRD — College Research Kit
 
 > Living requirements doc for v1. Pair documents: [`CLAUDE.md`](./CLAUDE.md) (how Claude works in this repo) and [`PLAN.md`](./PLAN.md) (staged tracer-bullet implementation plan + live status). Keep all three in sync.
-> Status: **DRAFT — decided in the 2026-07-16 requirements interview (16 questions). Awaiting Luke's review. No implementation has started.**
+> Status: **v1 IN BUILD — requirements locked in the 2026-07-16 interview (16 questions); implementation proceeding by staged tracer bullets (live status: PLAN.md). Luke's retro-review of these docs is pending; he authorized autonomous continuation mid-session on 2026-07-16.**
 
 ---
 

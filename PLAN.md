@@ -17,7 +17,7 @@
 | Stage | Slice | Status | Verified |
 |---|---|---|---|
 | TB0 | Repo + docs (PRD, CLAUDE.md, PLAN) | done — docs pushed 2026-07-16; Luke's retro-review pending (he authorized autonomous continuation) | — |
-| TB1 | Golden thread: 1 school → row → outputs | **done — pending review** | 2026-07-16 — stage checklist self-verified (determinism, headless-Chrome sort/filter test, flag audit) |
+| TB1 | Golden thread: 1 school → row → outputs | **done — fresh-eyes review passed after fixes (2026-07-16); Luke retro-review pending** | 2026-07-16 — determinism (sha256, 2 runs), dollar-figure/flag audit vs live sources; HTML sort/filter exercised via an ad-hoc headless-Chrome harness (not committed — repeatable harness lands with TB6) |
 | TB2 | `/setup` interview → config | not started | — |
 | TB3 | Benchmark verification → comparisons | not started | — |
 | TB4 | Roster discovery, validation, approval gate | not started | — |
