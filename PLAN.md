@@ -1,0 +1,65 @@
+# PLAN — Staged tracer-bullet implementation
+
+> Pair documents: [`PRD.md`](./PRD.md) (what & why) and [`CLAUDE.md`](./CLAUDE.md) (how Claude works here).
+> This file is the **live status board**. Update the table below at the end of every stage — a fresh session must be able to resume from this file alone.
+
+## Method
+
+- **Tracer bullets, not layers.** Every stage is a *thin slice through the whole system* — config in, verified output out — so each stage is end-to-end checkable the day it lands. No building "all the prompts" or "all the generators" horizontally.
+- **One stage ≈ one session.** Each stage is sized to fit comfortably inside ~150k tokens of session context. Between stages: `/clear` or a fresh Claude Code instance. Nothing may depend on chat history — state lives in this repo.
+- **Session protocol.**
+  - *Entry:* read `CLAUDE.md` → this file's status table → the current stage's section. Then `git status`, `git pull`, branch `feat/tb<N>-<slug>`.
+  - *Exit:* the stage's verification checklist passes → PR opened and merged → status table updated in the same PR → stop. Do not start the next stage in the same session.
+- **Review gate zero:** nothing below TB0 begins until Luke has reviewed and approved PRD.md, CLAUDE.md, and this plan.
+
+## Status board
+
+| Stage | Slice | Status | Verified |
+|---|---|---|---|
+| TB0 | Repo + docs (PRD, CLAUDE.md, PLAN) | **awaiting Luke's review** | — |
+| TB1 | Golden thread: 1 school → row → outputs | not started | — |
+| TB2 | `/setup` interview → config | not started | — |
+| TB3 | Benchmark verification → comparisons | not started | — |
+| TB4 | Roster discovery, validation, approval gate | not started | — |
+| TB5 | Waves, banking, `/resume` | not started | — |
+| TB6 | All four modules end-to-end | not started | — |
+| TB7 | Demo import, README/EXTENDING, acceptance runs | not started | — |
+
+## The stages
+
+### TB0 — Repo + docs *(this stage)*
+Repo scaffold, PRD.md, CLAUDE.md, PLAN.md, LICENSE (MIT), README stub, pushed to `LukeSkyHurdler/college-research-kit` (public).
+**Verify:** Luke reads all three docs and approves or amends. His amendments are applied before TB1 begins. *(Needs Luke.)*
+
+### TB1 — Golden thread
+The thinnest possible end-to-end run: a **hand-written** minimal `research-config.json` (1 school, business focus, no modules, no benchmarks) → one research agent (lookup budget 6, honesty rules) → `data/rows/<slug>.json` in the canonical schema → generator script produces a 1-row CSV + self-contained interactive HTML page → a mini report.
+Decides (from PRD §11): generator language; minimal HTML interaction set; draft core + program-focus field names.
+**Verify:** open the HTML page and CSV; hand-check every figure in the row against its `sourceUrls`; every dollar figure carries `dataYear`; unconfirmed facts appear in `unverifiedFlags`; re-running the generator byte-identically reproduces CSV/HTML.
+
+### TB2 — `/setup` interview
+A skill that interviews the user one question at a time (recommendations included) and writes a validated `research-config.json`; hand-editing stays supported. Config JSON-schema finalized.
+**Verify:** run the interview as "Maya" (business major, secular, 2 benchmarks named but *not yet researched*, outcomes module on); the produced config validates; the TB1 pipeline runs unmodified from it. *(Needs a live interview — Luke plays Maya.)*
+
+### TB3 — Benchmark slice
+Adversarial multi-agent verification of 1–2 named benchmark schools → `data/verified-benchmarks.json` → row research prompts consume the verified figures → rows carry `benchmarkComparison`; report states the two trust tiers.
+**Verify:** each verified figure cites an official source; a freshly researched row's comparison quotes the verified numbers exactly; with benchmarks removed from config, the pipeline still runs and comparisons are cleanly omitted.
+
+### TB4 — Roster slice
+Discovery pass (find candidates from criteria) + validation (resolve every name to one institution; ambiguity → question; non-US rejected; duplicates merged) + approval gate showing the roster and an honest time/usage estimate.
+**Verify:** "Wheaton" triggers a disambiguation question; a deliberate misspelling resolves or flags; a non-US school is rejected with the US-only message; nothing researches before explicit approval. *(Needs Luke at the gate.)*
+
+### TB5 — Scale slice
+Wave execution (15–20/wave), immediate per-school banking, `/resume`.
+**Verify:** start a ~10-school run, **kill it mid-wave on purpose**, `/resume` completes only the missing schools; no completed row is re-researched; final outputs identical in shape to an uninterrupted run. Calibrate the gate's time/usage estimate from this run's real numbers.
+
+### TB6 — Modules slice
+Faith fit, campus climate (user-lens, evidence-cited), distance (user's home location), outcomes (Scorecard) — all four end-to-end, including CSV columns and HTML filters adapting to any on/off combination.
+**Verify:** one small run with all four on, one with all four off; outputs adapt correctly in both; climate notes cite observable evidence and reference the configured lens; decide deferred `distanceTier` configurability.
+
+### TB7 — Demo, docs, acceptance
+Import the labeled 33-school July 2026 demo (config + rows + benchmarks + generated outputs, with the §7 PRD safeguards); README for non-developers (install steps, cost expectations, what outputs mean); `EXTENDING.md` for developers; then the two PRD §8 acceptance runs.
+**Verify:** REPLICA and STRANGER both pass start-to-finish without improvisation; demo pages open and are clearly labeled; a non-developer can follow the README cold. *(Needs Luke as the acceptance-run user.)*
+
+## Grouping rationale
+
+Seven bullets, each independently verifiable, each widening the same thread: TB1 proves the spine; TB2–TB4 replace its hand-written inputs with real user flows; TB5 proves scale; TB6 proves breadth; TB7 proves strangers can use it. Related concerns are grouped (e.g., all roster concerns in TB4) to stay in Luke's 5–8 bullet range.

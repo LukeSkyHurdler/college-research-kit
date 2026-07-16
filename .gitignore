@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Secrets & local env — never commit these
+.env
+.env.*
+
+# Dependencies & build output (if the generator ends up using Node)
+node_modules/
+
+# Local scratch space
+scratch/
+*.log
