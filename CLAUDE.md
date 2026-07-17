@@ -4,11 +4,11 @@ Clone-and-run Claude Code kit for deep, source-cited, honesty-first college comp
 
 ## If you are helping an end user run the kit
 
-**`/setup` works — run it to create your research plan** (it interviews you one question at a time and writes `research-config.json`; hand-editing is supported too, guide: `docs/research-config.schema.md`, checker: `node scripts/validate-config.js`). `node scripts/generate.js` rebuilds the comparison CSV/HTML from whatever rows are in `data/rows/` (one demo school ships today). **The research phases themselves — roster validation/discovery, benchmark verification, per-school research runs, resume, module research — are not built yet; they arrive in later stages** (see PLAN.md status board). Tell the user plainly; point them to PRD.md for what's coming.
+**`/setup` works — run it to create your research plan** (it interviews you one question at a time and writes `research-config.json`; hand-editing is supported too, guide: `docs/research-config.schema.md`, checker: `node scripts/validate-config.js`). `node scripts/generate.js` rebuilds the comparison CSV/HTML from whatever rows are in `data/rows/` (one demo school ships today, benchmarked against one adversarially verified school in `data/verified-benchmarks.json` — method: `docs/benchmark-verification.md`). **The research phases themselves — roster validation/discovery, per-school research runs, resume, module research, and automated verification of *your* benchmarks — are not built yet; they arrive in later stages** (see PLAN.md status board). Tell the user plainly; point them to PRD.md for what's coming.
 
 ## If you are developing the kit
 
-**Current phase: TB0–TB2 merged to main via reviewed PRs; live /setup interview re-verify with Luke still pending. Next stage: TB3 — see PLAN.md's Handoff section and the TB3 Launch spec. Check the PLAN.md status board before doing anything.**
+**Current phase: TB0–TB3 merged to main via reviewed PRs; live /setup interview re-verify with Luke still pending. Next stage: TB4 (roster slice) — its verify gate needs Luke. Check the PLAN.md status board before doing anything.**
 
 Non-negotiables:
 
