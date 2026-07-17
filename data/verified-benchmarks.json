@@ -1,0 +1,55 @@
+{
+  "villanova-university": {
+    "name": "Villanova University",
+    "figures": {
+      "undergradEnrollment": {
+        "value": 6837,
+        "dataYear": "Fall 2025",
+        "sourceUrl": "https://www.villanova.edu/content/dam/villanova/provost/decision_support/Quick%20Trend%20Report%20-%20Fall%202025.pdf",
+        "confirmedBy": "NCES College Navigator (https://nces.ed.gov/collegenavigator/?id=216597) reports 7,004 undergraduates for Fall 2024 on a broader basis (includes part-time, non-degree and special-program categories); Villanova's Fast Facts page rounds to \"6,700\" full-time undergraduates. All three reconcile once each count's basis is applied.",
+        "status": "verified",
+        "notes": "Basis: total traditional undergraduate headcount (full-time + part-time, matriculated + non-matriculated) from Villanova's official Enrollment Statistics report, Fall 2025 update. Excludes visiting, high-school and special-program students."
+      },
+      "acceptanceRatePct": {
+        "value": 29.6,
+        "dataYear": "Class of 2030 (Fall 2026 entering), data as of May 1, 2026",
+        "sourceUrl": "https://www.villanova.edu/university/undergraduate-admission/applying-to-villanova/admission-profile.html",
+        "confirmedBy": "NCES College Navigator reports 27% admitted for the Fall 2024 cycle — an earlier cycle, consistent band; no source contradicts the official Class of 2030 figure.",
+        "status": "verified",
+        "notes": "Official first-year admission profile: 28,867 applicants, 29.6% admit rate, target class size 2,000. Admission cycles shift year to year; compare like cycles where possible."
+      },
+      "annualTuitionUSD": {
+        "value": 72990,
+        "dataYear": "2026-27",
+        "sourceUrl": "https://www.villanova.edu/university/financial-affairs/bursar/tuition-and-fees.html",
+        "confirmedBy": "Villanova's Office of Financial Assistance cost-of-attendance page (independent office, same university) lists the identical $72,990 tuition for 2026-2027. NCES 2024-25 tuition+fees of $67,776 is consistent with the 2026-27 figure at typical annual increases.",
+        "status": "verified",
+        "notes": "Undergraduate annual tuition only. A non-optional undergraduate Student Services Fee of $1,024/year is charged in addition (so billed tuition+fee = $74,014)."
+      },
+      "annualTotalCostUSD": {
+        "value": 96886,
+        "dataYear": "2026-27",
+        "sourceUrl": "https://www.villanova.edu/university/office-of-financial-assistance/financial-aid-process/cost-of-attendance.html",
+        "confirmedBy": "NCES College Navigator lists 2024-25 total expenses of $88,480 (on campus); the 2026-27 official figure is consistent with that trajectory at typical annual increases.",
+        "status": "verified",
+        "notes": "Basis: full estimated cost of attendance including indirect costs — tuition $72,990, student services fee $1,024, housing $10,314, food $9,040, books $600, plus supplies/personal/transportation/loan-fee estimates. Optional university health insurance (~$3,165/year) not included. When comparing against a school's \"total direct costs\" figure, note the bases differ."
+      },
+      "businessProgram": {
+        "value": "Villanova School of Business offers 7 undergraduate majors, 2 co-majors, and 11 minors; VSB students choose their major (or two) during sophomore year.",
+        "dataYear": "site content retrieved 2026-07-17",
+        "sourceUrl": "https://www.villanova.edu/university/fast-facts.html",
+        "confirmedBy": "VSB's own pages corroborate: the majors/minors listing (https://www.villanova.edu/university/business/academics/undergraduate-programs/degrees.html) names 7 majors (Accounting, Economics, Finance, Management, MIS, Marketing, Real Estate) and the undergraduate-programs page states majors are chosen sophomore year.",
+        "status": "verified",
+        "notes": "Sophomore-year major selection means students are not locked into a business major at admission — relevant when comparing schools that direct-admit into specific majors."
+      }
+    },
+    "_provenance": {
+      "method": "TB3 benchmark verification: initial pass on official villanova.edu pages, then adversarial pass attempting to refute each figure via an independent source (NCES federal data or a second official page from a different university office). verified = refutation failed.",
+      "date": "2026-07-17",
+      "stage": "TB3",
+      "lookupsUsed": 11,
+      "lookupBudgetCap": 14,
+      "notes": "One lookup lost to a 404 on a guessed VSB majors URL (counted against the budget, consistent with TB1 practice)."
+    }
+  }
+}
