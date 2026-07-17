@@ -19,11 +19,25 @@
 | TB0 | Repo + docs (PRD, CLAUDE.md, PLAN) | done — docs pushed 2026-07-16; Luke's retro-review pending (he authorized autonomous continuation) | — |
 | TB1 | Golden thread: 1 school → row → outputs | **done — fresh-eyes review passed after fixes (2026-07-16); Luke retro-review pending** | 2026-07-16 — determinism (sha256, 2 runs), dollar-figure/flag audit vs live sources; HTML sort/filter exercised via an ad-hoc headless-Chrome harness (not committed — repeatable harness lands with TB6) |
 | TB2 | `/setup` interview → config | **done — pending review; live interview re-verify with Luke pending** | 2026-07-16 — simulated Maya interview (config validates; TB1 pipeline ran unmodified from it); validator negative tests (missing field / 4 benchmarks / climate-on-without-lens each fail legibly); post-tri-state determinism (sha256, 2 runs). **Simulation is not a substitute for the live interview — Luke plays Maya, still pending.** |
-| TB3 | Benchmark verification → comparisons | not started | — |
+| TB3 | Benchmark verification → comparisons | not started — one attempt aborted mid-run 2026-07-16 before any commits (session context reset); restart fresh using the launch spec in the TB3 section | — |
 | TB4 | Roster discovery, validation, approval gate | not started | — |
 | TB5 | Waves, banking, `/resume` | not started | — |
 | TB6 | All four modules end-to-end | not started | — |
 | TB7 | Demo import, README/EXTENDING, acceptance runs | not started | — |
+
+## Handoff — 2026-07-16 (session context reset before TB3)
+
+**Repo truth:** TB0–TB2 are merged to `main` via reviewed PRs ([#1](https://github.com/LukeSkyHurdler/college-research-kit/pull/1) golden thread, [#2](https://github.com/LukeSkyHurdler/college-research-kit/pull/2) /setup + validator); both PRs carry the fresh-eyes review summaries as comments. Working pipeline on `main`: `node scripts/validate-config.js` → `node scripts/generate.js` (deterministic CSV + HTML from `data/rows/`), one researched school (Butler), `/setup` skill ready. TB3 has NOT started (one aborted attempt left no commits).
+
+**Next action for a fresh session:** run TB3 per its Launch spec below, as its own session/stage, exiting through review → PR → merge → status-board update.
+
+**Luke's return checklist (standing items, oldest first):**
+1. Retro-review TB0's docs (PRD.md, CLAUDE.md, this file) and PRs #1–#2 — amendments land as new PRs.
+2. Live `/setup` interview with Luke playing Maya (TB2's real verification; the simulation was the away-mode stand-in).
+3. 5-second privacy check: `tests/fixtures/maya-config.json` uses "Philadelphia, PA" + Penn State/Villanova — fine per PRD §7 (the real 33-school demo ships anyway), but it's Luke's call.
+4. Reconnect the GitHub integration in claude.ai settings (its token is expired — "Bad credentials"); until then, repo/PR actions go through the browser.
+
+**Maintainer environment notes (this machine):** no `gh` CLI and no Homebrew; GitHub pushes work over SSH (account LukeSkyHurdler). PRs are opened via `https://github.com/LukeSkyHurdler/college-research-kit/compare/main...<branch>?quick_pull=1` and merged in the browser. In Claude-in-Chrome the `find` tool errors (org OAuth restriction) — use `read_page` refs; the PR "Merge pull request" button is the unnamed button next to "Select merge method"/"View command line instructions", and the copy-branch-name icon button sits right before it. Verify PR creation/merge outcomes with `git fetch` + `git log origin/main` (ground truth), never with screenshots — the PR page renders stale.
 
 ## The stages
 
@@ -47,6 +61,7 @@ A skill that interviews the user one question at a time (recommendations include
 ### TB3 — Benchmark slice
 Adversarial multi-agent verification of 1–2 named benchmark schools → `data/verified-benchmarks.json` → row research prompts consume the verified figures → rows carry `benchmarkComparison`; report states the two trust tiers.
 **Verify:** each verified figure cites an official source; a freshly researched row's comparison quotes the verified numbers exactly; with benchmarks removed from config, the pipeline still runs and comparisons are cleanly omitted.
+**Launch spec (written at the 2026-07-16 handoff so a fresh session can run this without chat history):** branch `feat/tb3-benchmark-slice`. (1) Set `benchmarks: ["Villanova University"]` in research-config.json (one benchmark keeps the slice cheap; fits the business-focus example) and validate. (2) Verify Villanova with a hard total budget of **≤14 lookups**: an initial pass on the core figures (undergradEnrollment, acceptanceRatePct, annualTuitionUSD, annualTotalCostUSD with dataYear, plus one business-program fact), official villanova.edu first — then an **adversarial pass: actively try to refute each figure via an independent source** (Scorecard/NCES or a second official page). Verified = refutation failed; disagreement = record both values, mark `unresolved`, keep out of comparisons. (3) Store in `data/verified-benchmarks.json` as `{slug: {name, figures: {<figure>: {value, dataYear, sourceUrl, confirmedBy, status: "verified"|"unresolved", notes}}, _provenance}}`. (4) Short non-developer method doc at `docs/benchmark-verification.md`. (5) Rewrite Butler's `benchmarkComparison` quoting verified values EXACTLY (literal string check against verified-benchmarks.json is a verification criterion); do NOT re-research Butler. (6) Update output/report.md with the two trust tiers. (7) Prove zero-benchmark degradation with a scratch config (validator passes, generator unchanged, null comparison renders as em-dash). (8) Determinism check, docs sync, small commits, push branch, PR + fresh-eyes review before merge.
 
 ### TB4 — Roster slice
 Discovery pass (find candidates from criteria) + validation (resolve every name to one institution; ambiguity → question; non-US rejected; duplicates merged) + approval gate showing the roster and an honest time/usage estimate.
@@ -62,6 +77,7 @@ Faith fit, campus climate (user-lens, evidence-cited), distance (user's home loc
 
 ### TB7 — Demo, docs, acceptance
 Import the labeled 33-school July 2026 demo (config + rows + benchmarks + generated outputs, with the §7 PRD safeguards); README for non-developers (install steps, cost expectations, what outputs mean); `EXTENDING.md` for developers; then the two PRD §8 acceptance runs.
+**Demo source data lives outside this repo:** `~/research/data/` on the maintainer's machine (`rows/*.json` + `verified-benchmarks.json`; docs in `~/research/ARCHITECTURE.md`). Field names differ from this kit's schema (e.g., `paPathway`/`medPathway` vs `programPathway`; bool `accelerated` vs tri-state) — TB7 includes a mapping step.
 **Verify:** REPLICA and STRANGER both pass start-to-finish without improvisation; demo pages open and are clearly labeled; a non-developer can follow the README cold. *(Needs Luke as the acceptance-run user.)*
 
 ## Grouping rationale
