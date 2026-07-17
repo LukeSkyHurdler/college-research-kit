@@ -4,7 +4,7 @@
   "rosterIntent": "list",
   "roster": ["Butler University"],
   "rosterNotes": null,
-  "benchmarks": [],
+  "benchmarks": ["Villanova University"],
   "homeLocation": null,
   "modules": {
     "faithFit": false,
